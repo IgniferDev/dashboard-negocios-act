@@ -1,0 +1,31 @@
+<div class="upload-section card">
+  <h2>Subir Dataset</h2>
+  <input type="file" (change)="onFileSelected($event)" />
+  <button (click)="onUpload()" [disabled]="!selectedFile">📤 Subir</button>
+</div>
+
+<!-- Tabla preview -->
+<div class="card" *ngIf="head.length > 0">
+  <h2>Vista previa (head)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th *ngFor="let key of head[0] | keyvalue">{{ key.key }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of head">
+        <td *ngFor="let col of row | keyvalue">{{ col.value }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Gráfico -->
+<div class="card" *ngIf="missingData.labels?.length">
+  <h2>Valores faltantes por columna</h2>
+  <canvas baseChart
+    [data]="missingData"
+    [type]="'bar'">
+  </canvas>
+</div>
